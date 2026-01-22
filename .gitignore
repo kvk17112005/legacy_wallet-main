@@ -12,8 +12,8 @@ dist
 dist-ssr
 *.local
 
-# Environment variables
-.env
+# Environment variables (commented out - .env is needed for project)
+# .env
 .env.local
 .env.*.local
 
