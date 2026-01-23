@@ -1,10 +1,24 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Shield, Lock, CheckCircle, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedText from "@/components/ui/AnimatedText";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const HeroSection = () => {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  
+  // Demo video URL - You can use YouTube embed URL or a direct video URL
+  // For YouTube: use the embed URL format like "https://www.youtube.com/embed/VIDEO_ID"
+  // For local video: place the video in public folder and use "/demo-video.mp4"
+  const demoVideoUrl = "https://www.youtube.com/embed/dQw4w9WgXcQ"; // Replace with your actual demo video URL
+  
   const trustBadges = [
     { icon: Lock, text: "End-to-End Encrypted" },
     { icon: Shield, text: "GDPR Compliant" },
@@ -148,7 +162,12 @@ const HeroSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Button variant="hero-outline" size="xl" className="gap-2">
+                <Button 
+                  variant="hero-outline" 
+                  size="xl" 
+                  className="gap-2"
+                  onClick={() => setIsVideoOpen(true)}
+                >
                   <Play className="w-5 h-5" />
                   Watch Demo
                 </Button>
@@ -353,6 +372,27 @@ const HeroSection = () => {
           </motion.div>
         </div>
       </div>
+
+      {/* Video Demo Modal */}
+      <Dialog open={isVideoOpen} onOpenChange={setIsVideoOpen}>
+        <DialogContent className="sm:max-w-4xl p-0 overflow-hidden bg-black border-gold/20">
+          <DialogHeader className="p-4 pb-0">
+            <DialogTitle className="text-white flex items-center gap-2">
+              <Play className="w-5 h-5 text-gold" />
+              Legacy Wallet Demo
+            </DialogTitle>
+          </DialogHeader>
+          <div className="relative w-full aspect-video">
+            <iframe
+              src={isVideoOpen ? demoVideoUrl : ""}
+              title="Legacy Wallet Demo Video"
+              className="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
